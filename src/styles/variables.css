@@ -1,0 +1,9 @@
+:root {
+  --ink: #0F1512;
+  --paper: #FAF7F0;
+  --glass: rgba(15, 21, 18, 0.35);
+  --glass-strong: rgba(15, 21, 18, 0.55);
+  --line: rgba(250, 247, 240, 0.22);
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --slide-duration: 900ms;
+}

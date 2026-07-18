@@ -1,0 +1,16 @@
+@media (max-width: 860px) {
+  .chrome { padding: 0 20px; }
+  .chrome-top { top: 16px; }
+  .slide-overlay-inner { padding: 0 6vw 16vh; }
+  .slide-stats { gap: 28px; }
+  .dots { right: 16px; gap: 12px; }
+  .dot-tip { display: none; }
+  .brand-mark { font-size: 0.9rem; }
+}
+
+@media (max-width: 560px) {
+  .slide-title { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .slide-desc { font-size: 0.95rem; }
+  .controls { gap: 8px; padding: 6px; }
+  .ctrl-btn { width: 34px; height: 34px; }
+}

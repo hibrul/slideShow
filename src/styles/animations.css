@@ -1,0 +1,60 @@
+/* Slow, continuous zoom + pan on the active slide's background */
+@keyframes kenburns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.14) translate(-1.5%, -1.5%); }
+}
+.kenburns { animation: kenburns 9s ease-out forwards; }
+
+/* Staggered text entrance, replayed each time a slide becomes active */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-content > * {
+  opacity: 0;
+}
+.slide-content.is-active > * {
+  animation: fadeUp 0.85s var(--ease) forwards;
+}
+.slide-content.is-active > .slide-label   { animation-delay: 0.05s; }
+.slide-content.is-active > .slide-title   { animation-delay: 0.16s; }
+.slide-content.is-active > .slide-desc    { animation-delay: 0.30s; }
+.slide-content.is-active > .slide-stats   { animation-delay: 0.44s; }
+
+/* Floating particles */
+@keyframes floatSpeck {
+  0%   { transform: translate(0, 10vh) translateX(0); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.5; }
+  100% { transform: translate(var(--drift), -110vh) translateX(var(--drift)); opacity: 0; }
+}
+.speck {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  filter: blur(0.5px);
+  animation-name: floatSpeck;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Chrome (UI overlay) entrance */
+@keyframes chromeIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chrome-top { animation: chromeIn 0.8s var(--ease) 0.2s both; }
+
+@keyframes chromeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chrome-bottom, .dots { animation: chromeInUp 0.8s var(--ease) 0.2s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns { animation: none; }
+  .slide-content.is-active > * { animation: none; opacity: 1; }
+  .speck { animation: none; opacity: 0; }
+  .chrome-top, .chrome-bottom, .dots { animation: none; }
+}
